@@ -61,6 +61,7 @@ https://skdreier.github.io/POLS2140/slides/<deck-name>.html
 | 14 | Bivariate Regression Analysis | [14_bivariate_reg_analysis](https://skdreier.github.io/POLS2140/slides/14_bivariate_reg_analysis.html) |
 | 15 | Multiple-Variable Regression Analysis | [15_multiple_variable_regression](https://skdreier.github.io/POLS2140/slides/15_multiple_variable_regression.html) |
 | 16 | Experiments + Observations | [16_experiments_vs_observations](https://skdreier.github.io/POLS2140/slides/16_experiments_vs_observations.html) |
+| 17 | Course wrap-up! | [17_last_class](https://skdreier.github.io/POLS2140/slides/17_last_class.html) |
 | — | Data News Thursday | [data_news_Thurs](https://skdreier.github.io/POLS2140/slides/data_news_Thurs.html) |
 
 New decks are added to this list as the semester goes on. Links to each deck are also posted on Canvas.

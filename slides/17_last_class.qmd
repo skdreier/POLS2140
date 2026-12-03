@@ -1,0 +1,502 @@
+---
+title: "Course wrap-up!"
+subtitle: "POLS 2140: Introduction to Political Analysis"
+author:
+  - name: Dr. Sarah Dreier
+format:
+  clean-revealjs:
+    self-contained: true
+    slide-number: true
+    footer: "POLS 2140 — Intro to Political Analysis"
+    title-slide-attributes:
+      data-background-image: "17_last_class_assets/images/title_stats.jpg"
+      data-background-size: cover
+      data-background-opacity: "0.18"
+    # Emphasis shortcut: write  [text]{.hl}  anywhere for teal-bold emphasis.
+    # Secondary emphasis: [text]{.hl2} for maroon-bold callouts.
+    # .src = figure-source line; .tight2 = tight paragraphs; .banner = full-width top image.
+    include-in-header:
+      text: |
+        <style>
+        .reveal .hl { color: #107895 !important; font-weight: 700; }
+        .reveal .hl2 { color: #9a2515 !important; font-weight: 700; }
+        .reveal .tight2 p { margin: 0.1em 0; }
+        .reveal .src { font-size: 0.5em; color: #666; text-align: center; }
+        .reveal .names p { margin: 0.15em 0; font-weight: 700; }
+        .reveal .concepts p { margin: 0.1em 0; }
+        .reveal .bigquote p { font-style: italic; }
+        .reveal section#reflection { color: #ffffff; }
+        .reveal section#reflection li { margin-bottom: 0.6em; }
+        .reveal .sg17 table { margin: 0 auto; font-size: 0.6em; border-collapse: collapse; }
+        .reveal .sg17 td { padding: 1px 14px; border: none; }
+        .reveal .sg17 td:first-child { white-space: nowrap; }
+        /* [text]{.hl-later}: black until the slide's empty .hl-trigger fragment is shown, then teal-bold */
+        .reveal .hl-later { transition: color 0.3s; }
+        .reveal section:has(.hl-trigger.visible) .hl-later { color: #107895 !important; font-weight: 700; }
+        .reveal section#reflection li::marker { color: #ffffff; font-weight: 700; }
+        </style>
+    # Every external link opens in a new tab automatically, so a plain
+    # [text](https://…) is all you ever write for a hyperlink.
+    include-after-body:
+      text: |
+        <script>
+          document.querySelectorAll('a[href^="http"]').forEach(function (a) {
+            a.target = "_blank"; a.rel = "noopener";
+          });
+        </script>
+
+bibliography: references_2140.bib
+csl: apa.csl
+
+---
+
+## Announcements {style="font-size: 0.85em;"}
+
+<!-- Converted from the Spring 2025 slide; dates updated to the Fall 2026 syllabus
+     (final paper due Wed 12/9, no papers after Fri 12/11). CHECK before teaching:
+     the "all unfinished assignments" date, the drop deadline, and course offerings. -->
+
+::: {.incremental}
+- **Final research analysis:** Due Wednesday 12/9
+  - Late papers will be docked 1/2 letter grade for each day late. No papers will be accepted after Fri 12/11.
+- **All unfinished assignments** must be submitted by Wed 12/9
+- **Have you fallen behind** and can't finish by next week? You aren't alone, and you have options:
+  - Drop (with Dean's permission)
+      - POLS 2140 offered in the spring (with me)
+  - Take an incomplete
+      - Complete **on your own** or alongside POLS 2140 next semester
+- **Office hours today:** Tue 2:30–4:30 pm **via Zoom**
+:::
+
+---
+
+## Quick survey:
+
+[Open the survey (Google Form)](https://docs.google.com/forms/d/e/1FAIpQLSfDytrmRKpI_iply7xWFnDpCasFutO48mMXBkQ1yZ1M221CUQ/viewform?usp=publish-editor)
+
+<div style="text-align: center; margin: 0;"><img src="17_last_class_assets/images/feedback_form_qr.png" style="max-height: 55vh; width: auto; margin: 0;"></div>
+
+---
+
+## Completing your analysis {style="font-size: 0.85em;"}
+
+:::: {.columns}
+::: {.column width="38%"}
+<!-- Every fragment on this slide has an explicit fragment-index so the right
+     column can interleave with the left: 1-3 = line 1 phrases, 4 = table in,
+     5 = CI question, 6 = table swaps out for the plot, 7 = closing line. -->
+Up to now, you have: [conducted your [multiple-variable OLS linear regression analysis]{.hl} in R]{.fragment fragment-index=1}[, interpreted your [results]{.hl} (beta coefficients)]{.fragment fragment-index=2}[, and written an assessment about the [substantive effect]{.hl} (IF your beta coefficient was statistically significant).]{.fragment fragment-index=3}
+
+::: {.fragment fragment-index=5}
+In your analysis, what do the [confidence intervals]{.hl} signify? 
+:::
+
+:::
+
+::: {.column width="62%"}
+::: {.r-stack}
+::: {.fragment fragment-index=4}
+::: {.fragment .fade-out fragment-index=6 .sg17}
+```{=html}
+<table style="text-align:center"><tr><td colspan="2" style="border-bottom: 1px solid black"></td></tr><tr><td style="text-align:left"></td><td><em>Dependent variable:</em></td></tr>
+<tr><td></td><td colspan="1" style="border-bottom: 1px solid black"></td></tr>
+<tr><td style="text-align:left"></td><td>Feeling thermometer: Gay Men and Lesbian Women (0-100)</td></tr>
+<tr><td colspan="2" style="border-bottom: 1px solid black"></td></tr><tr><td style="text-align:left">Ideology (1 = ext. liberal, 7 = ext. conservative)</td><td>-7.61<sup>&#42;&#42;&#42;</sup></td></tr>
+<tr><td style="text-align:left"></td><td>(0.23)</td></tr>
+<tr><td style="text-align:left"></td><td></td></tr>
+<tr><td style="text-align:left">Male (1 = man, 0 = woman/nonbinary/other)</td><td>-6.61<sup>&#42;&#42;&#42;</sup></td></tr>
+<tr><td style="text-align:left"></td><td>(0.77)</td></tr>
+<tr><td style="text-align:left"></td><td></td></tr>
+<tr><td style="text-align:left">Age (years)</td><td>-0.15<sup>&#42;&#42;&#42;</sup></td></tr>
+<tr><td style="text-align:left"></td><td>(0.02)</td></tr>
+<tr><td style="text-align:left"></td><td></td></tr>
+<tr><td style="text-align:left">Education (1-5)</td><td>2.64<sup>&#42;&#42;&#42;</sup></td></tr>
+<tr><td style="text-align:left"></td><td>(0.36)</td></tr>
+<tr><td style="text-align:left"></td><td></td></tr>
+<tr><td style="text-align:left">Constant</td><td>94.52<sup>&#42;&#42;&#42;</sup></td></tr>
+<tr><td style="text-align:left"></td><td>(2.08)</td></tr>
+<tr><td style="text-align:left"></td><td></td></tr>
+<tr><td colspan="2" style="border-bottom: 1px solid black"></td></tr><tr><td style="text-align:left">Observations</td><td>3,864</td></tr>
+<tr><td style="text-align:left">R<sup>2</sup></td><td>0.29</td></tr>
+<tr><td style="text-align:left">Adjusted R<sup>2</sup></td><td>0.29</td></tr>
+<tr><td colspan="2" style="border-bottom: 1px solid black"></td></tr><tr><td style="text-align:left"><em>Note:</em></td><td style="text-align:right"><sup>&#42;</sup>p<0.1; <sup>&#42;&#42;</sup>p<0.05; <sup>&#42;&#42;&#42;</sup>p<0.01</td></tr>
+</table>
+```
+:::
+:::
+
+::: {.fragment fragment-index=6}
+![](17_last_class_assets/images/ev_ideology_ci.png){style="max-height: 68vh; width: 100%; object-fit: contain;"}
+:::
+:::
+:::
+::::
+
+::: {.fragment fragment-index=7 style="text-align: center;"}
+Let's go over this code together!
+:::
+
+---
+
+## Putting it all together {style="font-size: 0.85em;"}
+
+Your final paper should include:
+
+:::{.incremental}
+- Introduction
+- Theory and Hypothesis
+- Data and Variable Description
+- Bivariate Hypothesis Test (description of methods and assessment of results)
+- Multiple-variable Regression Analysis (description of methods and assessment of results)
+- [Discussion]{.hl-later}
+- [Conclusions]{.hl-later}
+:::
+
+. . .
+
+::: {style="font-size: 0.7em; margin-top: 1em;"}
+(For all the details of your final paper, go to: Canvas &#10132; Assignments &#10132; Final Research Analysis)
+:::
+
+<!-- Empty last fragment: the click after the Canvas line turns every [..]{.hl-later} on this slide teal-bold (CSS in the header). -->
+<span class="fragment hl-trigger"></span>
+
+
+---
+
+## Reading Prompt {style="font-size: 0.85em;"}
+
+You read today about how things can go wrong in the process of conducting statistical analysis. As you were reading this chapter, what is one way that things could go wrong that might be relevant to your research analysis and why? What is the best way to address this issue?
+
+---
+
+## Course workshop: Discussion Section {style="font-size: 0.8em;"}
+
+How can **you** deal with the [things that could go wrong]{.hl}? 
+
+. . .
+
+**Discussion section:** This is where you can/should:
+
+:::{.incremental}
+- **Discuss the limitations to your analysis**, including what OLS might not be able to do for you, the limitations to your dataset and/or variables, what confounding factors you may not have accounted for, or additional analysis you would like to do in the future. [[This is part of how you can account and directly name the things that can/might have gone wrong.]{.hl}]{.fragment}
+- **Brainstorm** future analyses that you could do to help address these limitations, including an experimental design, new model specifications (variables), and/or different (more perfect!) datasets.
+- **Intuit ideas** about what your conclusions might mean: What did you learn? What are the implications of your assessment for the political topic that matters to you? What are some implications of this analysis for efforts to reinforce or challenge unearned power/oppression (Data Feminism)? 
+:::
+
+
+## Announcements {style="font-size: 0.85em;"}
+
+<!-- Converted from the Spring 2025 slide; dates updated to the Fall 2026 syllabus
+     (final paper due Wed 12/9, no papers after Fri 12/11). CHECK before teaching:
+     the "all unfinished assignments" date, the drop deadline, and course offerings. -->
+
+::: {.incremental}
+- **Final research analysis:** Due Wednesday 12/9
+  - Late papers will be docked 1/2 letter grade for each day late. No papers will be accepted after Fri 12/11.
+- **All unfinished assignments** must be submitted by Wed 12/9
+- **Have you fallen behind** and can't finish by next week? You aren't alone, and you have options:
+  - Drop (with Dean's permission)
+      - POLS 2140 offered in the spring (with me)
+  - Take an incomplete
+      - Complete **on your own** or alongside POLS 2140 next semester
+- **Karla office hours today:** 12:30–2:30 pm
+- **Pro Dreier office hours:** Next Tue 2:30-4:30
+:::
+
+---
+
+# Initial course themes
+
+## {#never-raw style="font-size: 0.8em;"}
+
+:::: {.columns}
+::: {.column width="45%"}
+::: {.r-stack}
+::: {.fragment .fade-out data-fragment-index="4"}
+![](17_last_class_assets/images/barrowman_never_raw.jpg){style="max-height: 70vh; width: auto; margin-top: 0.5em;"}
+
+::: {.src}
+@barrowman2018data
+:::
+:::
+
+::: {.fragment data-fragment-index="4"}
+![](17_last_class_assets/images/data_feminism_cover.jpg){style="max-height: 70vh; width: auto; margin-top: 0.5em;"}
+
+::: {.src}
+@dignazio2020data
+:::
+:::
+:::
+:::
+
+::: {.column width="55%"}
+::: {style="margin-top: 0;"}
+
+::: {.fragment data-fragment-index="1"}
+Subjective human judgments involved in most/all steps of statistical analysis.
+:::
+
+::: {.fragment data-fragment-index="2"}
+What are some ways that your own judgments (decisions, interpretations) influenced your approach and/or outcomes?
+:::
+
+::: {.fragment data-fragment-index="3"}
+When are these judgments innocuous, and when are they harmful?
+:::
+
+::: {.fragment data-fragment-index="5"}
+**Data Feminism:** Think about when/how our research questions, data, or conclusions reinforce unearned privileges for dominant groups and further marginalize "minoritized" groups [@dignazio2020data].
+:::
+
+:::
+:::
+::::
+
+::: {.fragment data-fragment-index="6" style="text-align: center; margin-top: 0.3em;"}
+[Also applies to our standard statistical methods...]{.hl}
+:::
+
+## "Founders" of Modern Statistics
+
+:::: {.columns}
+::: {.column width="62%"}
+::: {style="display: flex; gap: 1.5em; margin-top: 0.5em;"}
+::: {.names .fragment}
+Galton
+
+Fisher
+
+Pearson
+:::
+
+::: {.concepts .fragment}
+(Pearson) correlation coefficient
+
+Statistical significance
+
+Significance testing
+
+Regression
+
+Normal distribution
+
+Chi-squared tests
+
+$p$-values
+
+... 
+
+Modern statistics departments & academic journals
+:::
+:::
+
+:::
+
+::: {.column width="38%"}
+![](17_last_class_assets/images/clayton_illustration.jpg){style="max-height: 62vh; width: auto; margin: 0;"}
+
+::: {.src}
+@clayton2020eugenics
+:::
+:::
+::::
+
+::: {.fragment style="margin-top: 0.6em;"}
+**STATISTICAL OBJECTIVITY:** [How you represent facts is not influenced by personal feelings, opinions or perspectives.]{.fragment}
+:::
+
+
+## Reading Response
+
+What is one thing from the reading today that you [learned]{.hl} or that [surprised you]{.hl}? Did this change how you think about statistical analysis? Why or why not?
+
+. . .
+
+[Class discussion!]{.hl}
+
+## {#founders-eugenics style="font-size: 0.85em;"}
+
+<div style="text-align: center; margin: 0;"><img src="17_last_class_assets/images/clayton_header.png" style="max-height: 15vh; width: auto; margin: 0;"></div>
+
+:::: {.columns}
+::: {.column width="62%"}
+::: {style="display: flex; gap: 1.5em; margin-top: 0.5em;"}
+::: {.names .fragment data-fragment-index="5"}
+Galton
+
+Fisher
+
+Pearson
+:::
+
+::: {.fragment data-fragment-index="1"}
+**EUGENICS:**
+
+[- [What it claims:]{.hl} The allegedly scientific study of how to arrange reproduction within a human population to increase "desirable" hereditary traits.]{.fragment data-fragment-index="2"}
+- [[What we know it to be:]{.hl2} Biased, racist, white supremacist discipline that motivated/justified genocide, colonialism, forced sterilization, institutionalization, etc.]{.fragment data-fragment-index="3"}
+
+:::
+:::
+:::
+
+::: {.column width="38%"}
+![](17_last_class_assets/images/clayton_illustration.jpg){style="max-height: 62vh; width: auto; margin: 0;"}
+
+::: {.src}
+@clayton2020eugenics
+:::
+:::
+::::
+
+::: {.fragment data-fragment-index="4"}
+[What is the relationship between eugenics and statistics?]{.hl2}
+:::
+
+## {#founders-assertions style="font-size: 0.85em;"}
+
+<div style="text-align: center; margin: 0;"><img src="17_last_class_assets/images/craniometer_banner.jpg" style="max-height: 17vh; width: auto; margin: 0;"></div>
+
+. . .
+
+[Assertions from these "founders" of statistics:]{.hl2}
+
+::: {.incremental}
+- Statistical analysis is unbiased number-crunching.
+- Conclusions can be drawn from the data alone.
+:::
+
+. . .
+
+::: {.bigquote}
+We believe there is no institution more capable of impartial statistical inquiry than the Galton Laboratory. We have no axes to grind, we have no governing body to propitiate by well-advertised discoveries; we are paid by nobody to reach results of a given bias ... We firmly believe that we have no political, no religious and no social prejudices, because we find ourselves abused incidentally by each group and organ in turn. We rejoice in numbers and figures for their own sake and, subject to human fallibility, collect our data—as all scientists must do—to find out the truth that is in them.
+:::
+
+::: {.src}
+Quoted in @clayton2020eugenics
+:::
+
+## {#founders-objectives style="font-size: 0.8em;"}
+
+<div style="text-align: center; margin: 0;"><img src="17_last_class_assets/images/craniometer_banner.jpg" style="max-height: 17vh; width: auto; margin: 0;"></div>
+
+But in reality: [[Used mathematical and/or statistical approaches used to advance racially problematic objectives and eugenics policies:]{.hl2}]{.fragment}
+
+::: {.incremental}
+- "By slathering it in a thick coating of statistics, Pearson gave eugenics an appearance of mathematical fact that would be hard to refute."
+- "If anyone objected to Pearson's conclusions, for example that genocide and race wars were instruments of progress, they were arguing against cold, hard logic and allowing passion to displace truth."
+- "Galton, Pearson, and Fisher the eugenicists needed a quantitative way to argue for the existence of such differences, and Galton, Pearson, and Fisher the statisticians answered the call with significance testing."
+:::
+
+. . .
+
+[Policy / Political outcomes of these "statistical" analyses?]{.hl2}
+
+::: {.src}
+@clayton2020eugenics
+:::
+
+## {#why-assign style="font-size: 0.78em;"}
+
+<div style="text-align: center; margin: 0;"><img src="17_last_class_assets/images/craniometer_banner.jpg" style="max-height: 17vh; width: auto; margin: 0;"></div>
+
+. . .
+
+[Why assign this article at the end of a statistics unit?]{.hl2}
+
+::: {.incremental}
+- With a large enough data sample, we can claim that anything is "statistically significant." Therefore, we should be exploring what **causal mechanism** explain the observed relationships, whether it can be applied **elsewhere**, and how much **benefit** could be obtained from such explanation.
+- "To get rid of the stain of eugenics, statistics needs to [free itself from the ideal of being perfectly objective]{.hl2}."
+- "We cannot escape the fact that statistics is a [human enterprise subject to human desire, prejudice, consensus, and interpretation]{.hl2}."
+- "We need the discipline of statistics to be [inclusive]{.hl2}, not only because it's [the right thing to do]{.hl2} and because it [enlarges the pool of talented statisticians]{.hl2}, but also because it's the best way to eliminate our [collective blind spots]{.hl2}."
+:::
+
+::: {.src}
+@clayton2020eugenics
+:::
+
+## What's next? {style="font-size: 0.9em;"}
+
+::: {.incremental}
+- Take more **political science** courses and other courses in the college **that use R**
+<!--- Apply for the **political science honors program** to expand your research (Nov)-->
+- Consider the **BA/MA (4+1) political science program** to take graduate courses
+- Write an **op-ed for the Daily Lobo**, based on your research paper
+- Apply for programs to allow you to do your own research (McNair Fellowship, Mellon Mays Fellowship, Undergraduate Research Opportunities Conference, UROC)
+- Continue to develop your **data science skills** (R, Python)
+  - UNM Libraries: Coffee and Code
+  - Online tutorials (e.g., <https://software-carpentry.org/>)
+- Use your knowledge about statistics and the Data Feminism framework to understand, evaluate, and critique the data you see in the news.
+:::
+
+## {#reflection background-color="#2f5597"}
+
+::: {style="margin-top: 2em;"}
+::: {.incremental}
+1. What is one thing you learned in this class that either **surprised you** or that will help **advance your career goals**?
+2. What is one thing (in-class activity, assignment, reading, lecture, discussion, etc.) that most **aided your learning**?
+3. What is one piece of **advice** you would give to next semester's 2140 students?
+:::
+
+. . .
+
+::: {style="text-align: center; font-weight: 700; border-top: 2px solid #ffffff; margin-top: 1.5em; padding-top: 1em;"}
+Course evals!
+:::
+:::
+
+## Thank you for a great semester! {#course-collage}
+
+<style>
+#course-collage .tile-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-top: 0.4em; }
+#course-collage .tile-grid > p { display: contents; }
+#course-collage .tile-grid img { width: 100%; height: 17.5vh; object-fit: cover; object-position: top; margin: 0; border: 1px solid #ddd; border-radius: 4px; box-shadow: 0 1px 3px rgba(0,0,0,0.15); }
+#course-collage .tile-grid img.fit { object-fit: contain; object-position: center; background: #fff; }
+#course-collage .tile-grid img.low { object-position: center 75%; }
+</style>
+
+<div class="tile-grid">
+<img src="17_last_class_assets/images/tiles/women_in_parliament.png" alt="">
+<img src="17_last_class_assets/images/tiles/first_women_hos_map.png" alt="">
+<img src="17_last_class_assets/images/tiles/wapo_african_women.png" alt="">
+<img src="17_last_class_assets/images/tiles/wired_end_of_theory.png" alt="">
+<img src="17_last_class_assets/images/tiles/barrowman_never_raw.jpg" alt="">
+<img src="17_last_class_assets/images/tiles/haraway_primate_visions.jpg" class="fit" alt="">
+<img src="17_last_class_assets/images/tiles/afrobarometer.png" class="fit" alt="">
+<img src="17_last_class_assets/images/tiles/data_feminism_cover.jpg" class="fit" alt="">
+<img src="17_last_class_assets/images/tiles/adichie_single_story.jpg" alt="">
+<img src="17_last_class_assets/images/tiles/wvs_logo.png" class="fit" alt="">
+<img src="17_last_class_assets/images/tiles/ice_cream_murder.png" alt="">
+<img src="17_last_class_assets/images/tiles/heavy_cats.png" alt="">
+<img src="17_last_class_assets/images/tiles/vdem_electoral.png" alt="">
+<img src="17_last_class_assets/images/tiles/ideology_2024.png" alt="">
+<img src="17_last_class_assets/images/tiles/econ_growth_incumbent_vote.png" alt="">
+<img src="17_last_class_assets/images/tiles/npr_fix_poverty.jpg" class="low" alt="">
+<img src="17_last_class_assets/images/tiles/silberzahn_article.png" class="fit" alt="">
+<img src="17_last_class_assets/images/tiles/nyt_soccer_racial_abuse.jpg" class="low" alt="">
+<img src="17_last_class_assets/images/tiles/art_of_statistics_cover.jpg" class="fit" alt="">
+<img src="17_last_class_assets/images/tiles/clayton_illustration.jpg" alt="">
+</div>
+
+## For Wednesday 12/9:
+
+**Final Research Analysis: Final Paper due Wed 12/9**
+
+- Late papers will be docked 1/2 letter grade for each additional day late.
+- No papers will be accepted after Fri 12/11.
+
+[Full schedule on the syllabus](https://skdreier.github.io/POLS2140/)
+
+## TL;DR {style="font-size: 0.9em;"}
+
+- Subjective human judgments enter most or all steps of statistical analysis — data is never raw.
+- Data Feminism asks when our questions, data, conclusions — *and* standard methods — reinforce privilege for dominant groups and marginalize minoritized ones.
+- The "founders" of modern statistics (Galton, Pearson, Fisher) built correlation, regression, and significance testing partly to give eugenics an appearance of objective, mathematical fact.
+- A claim to perfect objectivity can hide bias; statistics is a human enterprise, and inclusivity is the best way to find our collective blind spots.
+- Keep going: more R and political science courses, honors, BA/MA, op-eds, and critical reading of the data you see in the news.
+
+## References {.smaller}
+
+::: {#refs}
+:::
